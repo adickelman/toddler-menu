@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toddler Menu Planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Toddler Menu Planner</h1>
+      <nav>
+        <button class="nav-btn active" data-view="menu">Weekly Menu</button>
+        <button class="nav-btn" data-view="calendar">Calendar</button>
+        <button class="nav-btn" data-view="grocery">Grocery List</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Weekly Menu View -->
+      <section id="menu-view" class="view active">
+        <div class="menu-header">
+          <button id="prev-week" class="icon-btn">&larr;</button>
+          <h2 id="menu-week-label">Week of March 23, 2026</h2>
+          <button id="next-week" class="icon-btn">&rarr;</button>
+          <button id="generate-menu" class="primary-btn">Generate New Menu</button>
+        </div>
+        <div id="menu-grid" class="menu-grid"></div>
+      </section>
+
+      <!-- Calendar View -->
+      <section id="calendar-view" class="view">
+        <div class="calendar-header">
+          <button id="prev-month" class="icon-btn">&larr;</button>
+          <h2 id="calendar-month-label">March 2026</h2>
+          <button id="next-month" class="icon-btn">&rarr;</button>
+        </div>
+        <div id="calendar-grid" class="calendar-grid">
+          <div class="cal-day-header">Mon</div>
+          <div class="cal-day-header">Tue</div>
+          <div class="cal-day-header">Wed</div>
+          <div class="cal-day-header">Thu</div>
+          <div class="cal-day-header">Fri</div>
+          <div class="cal-day-header">Sat</div>
+          <div class="cal-day-header">Sun</div>
+        </div>
+      </section>
+
+      <!-- Grocery List View -->
+      <section id="grocery-view" class="view">
+        <div class="grocery-header">
+          <h2>Grocery List</h2>
+          <div class="grocery-actions">
+            <button id="generate-grocery" class="primary-btn">Generate from Menu</button>
+            <button id="add-to-wholefood" class="accent-btn">Add to Whole Foods Cart</button>
+          </div>
+        </div>
+        <div id="grocery-list" class="grocery-list"></div>
+      </section>
+    </main>
+
+    <!-- Modal for logging meals -->
+    <div id="meal-modal" class="modal hidden">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h3 id="modal-title">Log Meals</h3>
+        <div id="modal-body"></div>
+        <button id="modal-save" class="primary-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="meals.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
